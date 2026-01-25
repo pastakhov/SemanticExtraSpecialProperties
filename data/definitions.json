@@ -30,6 +30,14 @@
 		"label": "Page length",
 		"desc": "sesp-property-page-len-desc"
 	},
+	"_COMMONSIMAGE": {
+		"id": "___COMMONSIMAGE",
+		"type": "_txt",
+		"show": false,
+		"alias": "sesp-property-commons-image",
+		"label": "Commons image filename",
+		"desc": "sesp-property-commons-image-desc"
+	},
 	"_EUSER": {
 		"id": "___EUSER",
 		"type": "_wpg",

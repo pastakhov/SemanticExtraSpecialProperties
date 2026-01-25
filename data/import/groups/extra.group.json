@@ -31,7 +31,8 @@
                 "___NREV",
                 "___NTREV",
                 "___NSID",
-                "___NSNAME"
+                "___NSNAME",
+                "___COMMONSIMAGE"
             ]
         }
     },

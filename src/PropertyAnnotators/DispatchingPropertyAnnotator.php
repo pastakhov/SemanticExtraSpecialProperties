@@ -162,7 +162,11 @@ class DispatchingPropertyAnnotator implements PropertyAnnotator {
 				return new PageLengthPropertyAnnotator( $appFactory );
 			},
 
-			RevisionIDPropertyAnnotator::PROP_ID => static function ( $appFactory ) {
+			CommonsImagesPropertyAnnotator::PROP_ID => static function ( $appFactory ) {
+				return new CommonsImagesPropertyAnnotator( $appFactory );
+			},
+
+			RevisionIDPropertyAnnotator::PROP_ID => static function( $appFactory ) {
 				return new RevisionIDPropertyAnnotator( $appFactory );
 			},
 
