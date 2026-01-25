@@ -39,18 +39,28 @@ class PropertyRegistry {
 		$propertyDefinitions = $this->appFactory->getPropertyDefinitions();
 		$labels = $propertyDefinitions->getLabels();
 
-		foreach ( $propertyDefinitions as $definition ) {
+		$sespgEnabledPropertyList = $this->appFactory->getOption( 'sespgEnabledPropertyList', [] );
+
+		foreach ( $propertyDefinitions as $key => $definition ) {
 
 			if ( !isset( $definition['id'] ) ) {
+				continue;
+			}
+
+			if ( $sespgEnabledPropertyList && !in_array( $key, $sespgEnabledPropertyList ) ) {
 				continue;
 			}
 
 			$this->addPropertyDefinition( $propertyRegistry, $propertyDefinitions, $definition, $labels );
 		}
 
-		foreach ( $propertyDefinitions->safeGet( '_EXIF', [] ) as $definition ) {
+		foreach ( $propertyDefinitions->safeGet( '_EXIF', [] ) as $key => $definition ) {
 
 			if ( !isset( $definition['id'] ) ) {
+				continue;
+			}
+
+			if ( $sespgEnabledPropertyList && !in_array( $key, $sespgEnabledPropertyList ) ) {
 				continue;
 			}
 
